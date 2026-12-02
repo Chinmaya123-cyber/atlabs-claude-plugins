@@ -46,12 +46,13 @@ For the other tools, fix what's missing with the commands there, or go on with w
 
 ## 3. Understand the story (read everything before judging)
 
-1. `get_story`: status (only edit when COMPLETED or NOT_STARTED), scenes, text, durations.
+1. `get_story`: status (only edit when COMPLETED or NOT_STARTED), scenes, text, durations, and the customer's own **inputs** (`inputs.steps`): storyline, concept, script, style, output mode. Read the storyline and concept in full. They say what the customer wants to see in each part of the video, and you judge every shot against them.
 2. `get_story_assets`: shots, aroll ids, current clips and their prompts, VO files. It's big, so parse the saved file with python and don't read it raw.
 3. `list_story_characters`: cast, @mentions, portraits, voice codes. `get_screenplay`: who speaks each line. Mark every scene as **dialogue** or **narration**.
 4. **Langfuse**: follow `references/langfuse-context.md`. Workflow name, default models per stage, prompt templates and versions, the customer's Direct-this-shot rounds.
 5. For each scene the customer listed: `get_scene_assets` (current clip + keyframe; a clone keeps no older attempts), download the clip and VO, and run the QC script for a baseline sheet and transcript (`~/.story-fixer-venv/bin/python "<skill dir>/scripts/qc_clip.py" …`, where `<skill dir>` is this skill's base directory, shown when the skill loads). Look at the sheets yourself.
-6. Write a **Story context** block: workflow, style, language, aspect, default models, cast, what the customer already tried.
+6. Write a **Story context** block: workflow, style, language, aspect, default models, cast, what the customer already tried, and a **storyline map**: the customer's storyline in a few lines, then which scenes each beat covers (who is on screen, what they do, the emotional stage). Take the scene ranges from the pipeline's shot plan in Langfuse when there is one.
+7. Compare the pipeline's shot plan with the storyline. Note every scene where they disagree (a character the storyline puts on screen is missing, an emotional beat comes too early or late, the wrong person acts). Those gaps are pipeline-level: report them, and don't copy them into new shots.
 
 Set up the job folder `~/Downloads/story-fix-<short id>/` (see `references/qc.md`) and keep `manifest.json` current.
 
@@ -62,7 +63,7 @@ Use the diagnosis table in `references/fix-playbook.md` (section 1). For every i
 - **Root cause**: the earliest broken layer (script/VO → keyframe → motion → lip sync → audio/captions). Errors baked into the keyframe are fixed in the keyframe first; re-running motion on a bad keyframe wastes credits.
 - **Fixable?** Yes, with a recipe; partly, with a workaround; or no (pipeline-level, needs a decision, or no known recipe, which means escalate).
 
-Also note problems the customer didn't mention that will block their fix (for example, the scene is over 15 s, so it needs a split first). Don't fix extra scenes without asking.
+Check each issue against the storyline map too: a shot can pass every QC row and still break the customer's story (the band missing behind the singer, a tear before the storyline allows one). Also note problems the customer didn't mention that will block their fix (for example, the scene is over 15 s, so it needs a split first). Don't fix extra scenes without asking.
 
 ## 5. Recommend fixes and quote credits
 
@@ -80,6 +81,8 @@ Then: total first pass, total with retries, current balance, what's not fixable 
 **Stop and wait for an explicit yes.** One yes covers the batch as listed. A changed request gets a new quote. The member can stop at any time ("stop", "skip this"); then stop immediately, spend nothing more, and save the plan in the job folder.
 
 ## 6. Fix (after the yes)
+
+Every new still and clip prompt follows the storyline map for its scene: who is in frame, what they do, and the emotional stage. Where the shot plan and the storyline disagree, follow the storyline and say so in the quote. Never add an exclusion such as "only X in frame" that the storyline doesn't support.
 
 Follow recipes A1–A7 in `references/fix-playbook.md` (section 2) with fresh media ids:
 - Write prompts in the **pipeline's own format**: fetch the template the session used with `getPrompt` (its promptName from Langfuse) and follow its model spec. Without one, use the `h3-prompt-writing` skill if installed, or the H3 format summary in `references/fix-playbook.md`.

@@ -24,6 +24,7 @@ Make one folder per job (customer material is confidential: when the job is clos
 | Check | Pass when |
 |---|---|
 | **The reported issue** | It's gone, looking at the frames, not the prompt |
+| Storyline | The shot matches the storyline map for its scene: the right people in frame, doing the right thing, at the right emotional stage |
 | Keyframe preserved | Frame 0 matches the approved still (composition, light, style) |
 | Characters | Faces, hair, clothes and age match the portraits; nobody added or removed; look-alikes not swapped |
 | Speaker | Only the speaker's mouth moves during speech; listeners' mouths closed |
