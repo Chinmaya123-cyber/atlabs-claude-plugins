@@ -48,6 +48,7 @@ Write a short **Story context** block before diagnosing:
 - workflow, style, aspect ratio, language, narrator or character voices;
 - default models: keyframe image model, motion model and resolution, lip-sync model, plus the names of the prompt templates;
 - cast with @handles and which scenes each appears in;
+- the customer's storyline and concept (from `get_story` → `inputs`), mapped to scene ranges with the shot plan (for music flows, `SCREENPLAY_DIRECTION` output: `shot_info.characters_in_scene`, `story_beat`, `arc_stage`); list every scene where the plan leaves out a character or beat the storyline asks for;
 - the customer's attempts: how many "direct this shot" rounds per scene, what they asked for, any model switches. Repeated rounds on one scene usually mean the fault is in the keyframe;
 - any pipeline errors or warnings.
 
