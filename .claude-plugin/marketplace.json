@@ -4,13 +4,18 @@
     "name": "Atlabs"
   },
   "metadata": {
-    "description": "Internal Atlabs Claude Code plugins"
+    "description": "Atlabs Claude Code plugins"
   },
   "plugins": [
     {
       "name": "atlabs-story-fixer",
       "source": "./plugins/atlabs-story-fixer",
       "description": "Diagnose, fix and QC customer Atlabs user stories with the Atlabs MCP, Langfuse context and Slack escalation."
+    },
+    {
+      "name": "youtube-engine",
+      "source": "./plugins/youtube-engine",
+      "description": "Make a full YouTube tutorial from one idea: screenplay, AI host with exact lip sync (MiniMax H3), HyperFrames motion graphics, hook, sound, checks, thumbnails, titles and description, with a shared team studio for hosts, episodes and lessons."
     }
   ]
 }

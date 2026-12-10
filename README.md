@@ -1,10 +1,11 @@
-# Atlabs Claude Code plugins (internal)
+# Atlabs Claude Code plugins
 
-The Atlabs team's Claude Code plugin marketplace. The plugins only work with Atlabs team access.
+The Atlabs team's Claude Code plugin marketplace. `youtube-engine` works for anyone with an Atlabs account; `atlabs-story-fixer` needs Atlabs team access.
 
 | Plugin | What it does |
 |---|---|
 | [`atlabs-story-fixer`](plugins/atlabs-story-fixer) | Fix customer user stories end to end: Langfuse context, root-cause diagnosis, workflow-default models with a credit quote, fix on approval, QC, Slack escalation and a job summary to Chinmaya |
+| [`youtube-engine`](plugins/youtube-engine) | Make a full YouTube tutorial from one idea: options, screenplay, AI host with exact lip sync, motion graphics, hook, sound, checks, then thumbnails, titles and description, with a shared team studio for hosts, episodes and lessons. Start with `/youtube-engine:new` |
 
 ## Install (once per person)
 
@@ -19,6 +20,14 @@ claude plugin install atlabs-story-fixer@atlabs-internal
 ```
 
 Then follow the 4 setup steps in [the plugin's README](plugins/atlabs-story-fixer/README.md).
+
+For the YouTube engine:
+
+```bash
+claude plugin install youtube-engine@atlabs-internal
+```
+
+Then follow the setup in [its README](plugins/youtube-engine/README.md).
 
 (Or inside Claude Code: `/plugin marketplace add Chinmaya123-cyber/atlabs-claude-plugins`, then `/plugin install atlabs-story-fixer@atlabs-internal`.)
 

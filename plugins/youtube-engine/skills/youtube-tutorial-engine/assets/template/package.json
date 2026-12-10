@@ -1,0 +1,12 @@
+{
+  "name": "tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "dev": "npx --yes hyperframes@0.9.93 preview",
+    "check": "npx --yes hyperframes@0.9.93 check",
+    "render": "npx --yes hyperframes@0.9.93 render",
+    "publish": "npx --yes hyperframes@0.9.93 publish"
+  }
+}

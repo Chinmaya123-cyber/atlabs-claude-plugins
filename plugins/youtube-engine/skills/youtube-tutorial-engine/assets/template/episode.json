@@ -1,0 +1,16 @@
+{
+  "title": "My tutorial",
+  "host": { "name": "Riley", "tag": "ATLABS AI HOST" },
+  "seq": ["R1", "R2", "b03", "b04", "b05", "R3", { "end": 2.6 }],
+  "cam": ["R1", "R2", "R3"],
+  "face": "960px 320px",
+  "camScale": {},
+  "punch": { "R1": [["animate", 1.1, -0.2]] },
+  "pad": {},
+  "dy": {},
+  "steps": { "names": ["The page", "Generate", "The edit"], "first": { "b03": 1 }, "end": "b05" },
+  "captions": { "beats": ["R1", "R2"], "max": 3 },
+  "music": { "src": "assets/music/bed.m4a", "vol": 1 },
+  "film": { "video": "assets/film/film.mp4", "audio": "assets/film/film_audio.m4a", "vol": 0.72 },
+  "trailer": { "dur": 15.5, "video": "assets/film/trailer.mp4", "audio": "assets/film/trailer_audio.m4a", "audioDur": 17, "still": "assets/host/still_R1.png", "title": ["Film", "Title"], "sub": "The subtitle" }
+}

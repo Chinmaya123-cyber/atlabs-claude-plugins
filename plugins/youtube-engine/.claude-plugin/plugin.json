@@ -1,0 +1,18 @@
+{
+  "name": "youtube-engine",
+  "version": "1.0.0",
+  "description": "Make a complete YouTube tutorial from one idea with Claude as the producer: brief and options, screenplay, AI host with exact lip sync (MiniMax H3 on Atlabs), HyperFrames motion graphics, hook or trailer, sound, checks, then thumbnails, titles, description and chapters. A shared team studio keeps hosts, episodes, credits and lessons in one place.",
+  "author": {
+    "name": "Atlabs"
+  },
+  "keywords": [
+    "youtube",
+    "tutorial",
+    "atlabs",
+    "hyperframes",
+    "minimax-h3",
+    "lip-sync",
+    "thumbnail",
+    "team"
+  ]
+}

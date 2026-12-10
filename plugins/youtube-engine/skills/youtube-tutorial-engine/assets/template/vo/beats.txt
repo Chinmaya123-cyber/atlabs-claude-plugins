@@ -1,0 +1,6 @@
+R1|This whole film started as one page of text. And I did not animate a single frame.
+R2|Hey, I'm Riley. In the next five minutes you will see the page, the three steps after it, and the one edit that saved the ending.
+b03|Step one is the page. Style, world, cast and the script, all in one place.
+b04|Paste the page into Atlabs, pick the style, and press generate.
+b05|Pro tip: tell the model the secret of your story. It plans every shot around it.
+R3|The full prompt is linked in the description. Go make something move.
