@@ -86,7 +86,8 @@ SC.R3 = ({ c, fx, id }) => {
 
 
 // ---- Real product screens with a camera (references/ui-capture.md). Needs: import { screen } from "./screen.mjs";
-// The shots and targets come from ui/plan.json, captured by scripts/ui_capture.mjs into assets/ui/ and ui/shots.json.
+// The shots and targets are in ui/shots.json with the pictures in assets/ui/, captured from the person's signed-in Chrome
+// (scripts/ui_page.js + ui_chrome.py) or by scripts/ui_capture.mjs from ui/plan.json.
 // EX.realScreen = ({ c, fx, id }) => {
 //   const s = screen(id, "editor", { fx });           // the first captured state
 //   s.show(0.1);

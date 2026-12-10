@@ -57,7 +57,7 @@ For a new tutorial Claude asks for anything missing in one message:
 4. **Switch on auto-update** (once), so new versions arrive by themselves: type `/plugin`, open **Marketplaces**, pick `atlabs-internal`, enable auto-update.
 5. **Run `/youtube-engine:setup`.** Claude checks the tools (Node 20+, ffmpeg, whisper.cpp with its speech model, Python, and on macOS the Xcode command line tools), gives you the exact install command for anything missing, and connects the team studio.
 
-6. **Only for tutorials that show the product's real screens:** one small install, then one sign-in in a capture window that opens on your computer. You sign in yourself; Claude never sees the password.
+6. **Only for tutorials that show the product's real screens:** have Chrome open with the Claude extension connected, signed in to Atlabs. Claude opens your project in a new tab there and captures the real story editor; nothing to install. Without Claude in Chrome there is a fallback: one small install, then one sign-in in a capture window that opens on your computer (you sign in yourself; Claude never sees the password).
 
    ```bash
    npm install --prefix ~/.youtube-engine playwright-core
@@ -75,7 +75,8 @@ Claude lists these in its first message, so nothing stops half-way. They are the
 | Have the project in that account | A project link alone is not access: its owner shares or clones it to you |
 | Approve Claude's permission prompts | It runs `node`, `python3`, `ffmpeg` and `npx hyperframes` and writes files in your projects folder. You can allow these for the project in your own Claude settings; Claude does not change your settings |
 | Install the tools the check lists | Node, ffmpeg, whisper and its speech model, Xcode command line tools |
-| Sign in once in the capture window | Only for real product screens. The sign-in stays in `~/.youtube-engine` on your computer |
+| Keep Chrome open with the Claude extension, signed in to Atlabs | Only for real product screens: Claude opens your project in a new tab and captures it. Allow `app.atlabs.ai` if asked |
+| Sign in once in the capture window | Only if you do not use Claude in Chrome. The sign-in stays in `~/.youtube-engine` on your computer |
 | Have access to the team's shared folder | Only for the team studio |
 | Upload the videos yourself | Claude never posts to YouTube, Instagram or TikTok |
 
@@ -83,7 +84,7 @@ In an organisation account, an admin may need to allow this plugin marketplace a
 
 ## Real screens and shorts
 
-- **Real screens.** Give Claude the project link (the link icon beside the project's title). It captures the screens the script talks about as sharp pictures, hides the credit balance, account button and support bubble, and shows you every picture first. In the video they move like a tutorial camera: zoom to the control, the cursor glides and clicks, the next screen swaps in, an outline or a note points at what matters. It will not click anything that generates, exports, deletes or changes your project unless you agree to that exact click.
+- **Real screens.** Give Claude the project link (the link icon beside the project's title). It opens the link in your own Chrome, where you are already signed in, and captures the real story editor (the scene cards, Characters, a scene's Edit Motion panel, the player) as sharp pictures, hides the credit balance, account button and support bubble, and shows you every picture first. In the video they move like a tutorial camera: zoom to the control, the cursor glides and clicks, the next screen swaps in, an outline or a note points at what matters. It will not click anything that generates, exports, deletes or changes your project unless you agree to that exact click.
 - **Shorts.** After the long video is approved, `/youtube-engine:shorts` lists the moments that teach one thing on their own, proposes a different hook for each, and cuts them as 1080×1920 clips with four caption styles and four hook styles, a camera that follows what is being talked about, and every word inside the area Reels, Shorts and TikTok all leave clear. It costs no credits. You get the clips, a safe-zone sheet for each, and titles, captions and tags.
 
 ## The team studio

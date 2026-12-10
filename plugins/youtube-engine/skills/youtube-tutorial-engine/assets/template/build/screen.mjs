@@ -1,4 +1,4 @@
-// Real product screens with a camera: a browser window that shows captured screenshots (ui/shots.json, made by scripts/ui_capture.mjs)
+// Real product screens with a camera: a browser window that shows captured screenshots (ui/shots.json, made by scripts/ui_chrome.py from the person's own Chrome, or by scripts/ui_capture.mjs)
 // and zooms, pans, points, clicks and swaps to the next state, each move on a spoken word.
 //
 //   const s = screen(id, "storyboard", { fx });       // the first shot's name
