@@ -86,3 +86,22 @@ def align(script_words, heard):
     for i in range(len(tm)):
         if not tm[i]: tm[i] = tm[min(known, key=lambda q: abs(q - i))]
     return tm, exact / max(1, len(script_words))
+
+def speech_end(src, noise=-38):
+    """The second where speech stops (the start of the silence that runs to the end of the file), or the file's length."""
+    d = dur(src); sil = silences(src, noise, 0.1)
+    return sil[-1][0] if sil and sil[-1][1] > d - 0.1 else d
+
+def settle(tm, sp_end, words, ref=None):
+    """The recogniser lets the last words run on into the silence after them (a closing hold, the pad at the end of a clip),
+    which makes captions and cues on those words late. Pull them back so the last word ends where speech ends.
+    ref: how long each word takes to say when that is known (the same line in the voice clip); else estimated from its letters."""
+    tm = [list(x) for x in tm]
+    if not tm or tm[-1][1] <= sp_end + 0.08: return tm
+    e = sp_end
+    for i in range(len(tm) - 1, -1, -1):
+        if tm[i][1] <= e + 0.02: break
+        d = min(max(ref[i] if ref else 0.06 * len(words[i]) + 0.06, 0.08), 0.6)
+        s = tm[i][0] if tm[i][0] <= e - 0.6 * d else e - d          # keep the heard start when it leaves room for the word
+        tm[i] = [max(0.0, s), max(e, s + 0.05)]; e = tm[i][0]
+    return tm

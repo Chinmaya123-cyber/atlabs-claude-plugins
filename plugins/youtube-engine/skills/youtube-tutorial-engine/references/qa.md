@@ -17,6 +17,7 @@ Snapshot sheets: `ffmpeg -pattern_type glob -i 'snaps/x/frame-*.png' -vf "scale=
 ## 2. After rendering
 
 ```bash
+python3 <skill>/scripts/master.py renders/<file>.mp4                          # −14 LUFS, peak under −1 dB; the picture is copied untouched
 python3 <skill>/scripts/qa.py --project <folder> renders/<file>.mp4
 <venv python> <skill>/scripts/facecheck.py --project <folder> renders/<file>.mp4       # the Python that check_setup.sh printed
 ```
@@ -24,8 +25,8 @@ python3 <skill>/scripts/qa.py --project <folder> renders/<file>.mp4
 | Check | Pass |
 |---|---|
 | Format | 1920×1080, 30 fps, H.264 with AAC audio, the expected length |
-| Loudness | −14 LUFS ±1, true peak under −1 dB |
-| Every scripted line is spoken | The transcript of the render matches the script. Differences that are only number spellings ("eighty six" heard as "86") are fine; a missing or changed phrase is not. Words from the trailer and film inserts appear as extra heard words |
+| Loudness | −14 LUFS ±1, true peak under −1 dB. `master.py` sets it; a render that has not been through it usually measures a few dB off |
+| Every scripted line is spoken | The transcript of the render matches the script. Differences that are only number spellings ("eighty six" heard as "86") are fine, and a compound heard as one word or two ("voice-over") is not counted; a missing or changed phrase is not. Words from the trailer and film inserts appear as extra heard words |
 | No dead air | No silent stretch over 1.2 s outside deliberate pauses |
 | No black frames | None |
 | Lip sync | `facecheck.py` reports every reliable reading within about one frame, and PASS |

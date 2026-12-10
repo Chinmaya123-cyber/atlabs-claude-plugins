@@ -12,12 +12,16 @@ V = a[0]
 print(run("ffprobe", "-v", "error", "-show_entries", "format=duration,size:stream=codec_name,width,height,r_frame_rate", "-of", "default=nw=1", V).stdout.strip())
 e = run("ffmpeg", "-hide_banner", "-nostats", "-i", V, "-af", "ebur128=peak=true", "-f", "null", "-").stderr
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]); pk = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
-print(f"loudness {I} LUFS (target −14 ± 1), true peak {pk} dBFS (keep under −1)" + ("" if -15.2 <= I <= -12.8 and pk <= -0.9 else "   ← off target"))
+print(f"loudness {I} LUFS (target −14 ± 1), true peak {pk} dBFS (keep under −1)" + ("" if -15.2 <= I <= -12.8 and pk <= -0.9 else "   ← off target: run master.py on this file"))
 T = load(f"{P}/timing.json", {}); HT = load(f"{P}/host_timing.json", {}); beats = [b["id"] for b in load(f"{P}/build/beats.json")]
 want_txt = " ".join((HT.get(b) or T.get(b) or {}).get("text", "") for b in beats)
 nz = lambda s: re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
 got, want = nz(whisper_text(V)), nz(want_txt)
 sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
+fixed = []                                   # "voice over" heard as "voiceover" (or the reverse) is the same words
+for op, a0, a1, b0, b1 in sm.get_opcodes():
+    fixed += want[a0:a1] if op == "replace" and "".join(want[a0:a1]) == "".join(got[b0:b1]) else got[b0:b1]
+got = fixed; sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
 print(f"script words {len(want)}, heard {len(got)}, match {sm.ratio():.3f}")
 for op, a0, a1, b0, b1 in sm.get_opcodes():
     if op != "equal" and (a1 - a0 > 1 or op == "delete"): print(f"  {op}: script \"{' '.join(want[a0:a1])}\" | heard \"{' '.join(got[b0:b1])}\"")

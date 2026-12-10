@@ -28,7 +28,7 @@ One take keeps tone and level even across the video. Recording per beat also wor
 python3 <skill>/scripts/vo_prep.py --project <folder> take vo/raw/take.mp3 --speed 1.15
 ```
 
-It speeds the take to 1.15× (pitch kept), finds every word with whisper, cuts at the longest silence between beats, and writes `assets/vo/<id>.wav` and `timing.json`. Read its output:
+It speeds the take to 1.15× (pitch kept), levels it to −15 LUFS, finds every word with whisper, cuts at the longest silence between beats, times each beat's words again from its own cut clip (in one long take the recogniser bunches the first words after a pause and stretches the last ones), and writes `assets/vo/<id>.wav` and `timing.json`. Allow a few seconds per beat. Read its output:
 
 - "matched N of M script words" should be near 100%. Unmatched words are usually numbers or names the recogniser spells differently; they keep their place and get interpolated times. A beat flagged with many unheard words needs a listen.
 - "no pause found after bNN" means two beats ran together: listen to that cut.

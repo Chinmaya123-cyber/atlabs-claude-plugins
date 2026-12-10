@@ -152,7 +152,7 @@ Generate the shortest take alone and check it (section 7) before paying for the 
 2. **Words:** `prep_host_audio.py` reports how much of the script it heard exactly. Under 95% means a word changed: listen and compare.
 3. **Reuse (optional):** `qc_take.py host/h3_<id>.mp4 assets/vo/<id>.wav` shows how closely the recording was reused and how far it lags.
 
-Expect the take's speech to run later than the clip you passed, and more so toward the end (0.3 to 1.9 seconds on 7 to 14 second takes). That is normal and is the reason for section 8. It is not a failed take.
+The take can come back a little longer than the duration you asked for (6.6 s for a 6 s request, at 24 fps); it is charged on the requested seconds and the build uses the measured length. Expect the take's speech to run later than the clip you passed, and more so toward the end (0.3 to 1.9 seconds on 7 to 14 second takes). That is normal and is the reason for section 8. It is not a failed take.
 
 ## 8. Into the build: the take's own audio
 

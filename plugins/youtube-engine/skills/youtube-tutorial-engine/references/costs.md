@@ -1,6 +1,6 @@
 # Credits: prices and the budget table
 
-Prices are Atlabs credits **as measured in December 2026**. They cannot be read in advance: `list_models` gives limits but no prices, and the generation tools charge when they run. So quote from this table, say in the quote that the figures are the last measured ones, and stop if a call costs noticeably more. Read the balance with `get_account`. Nothing is generated before the person says yes to the total.
+Prices are Atlabs credits **as measured in December 2026** (checked again on a paid run on 2026-12-10: a 37-word voice 0.8, a 6 second host take 15, a music cue 2). They cannot be read in advance: `list_models` gives limits but no prices, and the generation tools charge when they run. So quote from this table, say in the quote that the figures are the last measured ones, and stop if a call costs noticeably more. Read the balance with `get_account`. Nothing is generated before the person says yes to the total.
 
 ## Unit prices
 

@@ -8,7 +8,7 @@
 import json, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ytlib import project, load, norm, run, dur, lufs, whisper_words, silences, align
+from ytlib import project, load, norm, run, dur, lufs, whisper_words, silences, align, settle
 
 P, a = project()
 after = {}
@@ -23,13 +23,17 @@ for n in ids:
     if n not in T: sys.exit(f"{n}: no entry in timing.json (the script line is needed to align the words)")
     ref = f"{P}/assets/vo/{n}.wav"
     gain = (lufs(ref) if os.path.exists(ref) else -16.0) - lufs(src)
-    run("ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-af", f"volume={gain:.2f}dB,highpass=f=70", "-ar", "48000", "-ac", "2", f"{P}/assets/host/aud_{n}.wav", check=True)
+    run("ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-af", f"highpass=f=70,volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=40:level=false", "-ar", "48000", "-ac", "2", f"{P}/assets/host/aud_{n}.wav", check=True)
     sw = [w[0] for w in T[n]["words"]] if not T[n].get("estimated") else [w for w in (norm(x) for x in T[n]["text"].split()) if w]
     tm, ratio = align(sw, whisper_words(src))
     if tm is None: sys.exit(f"{n}: no speech heard in the take")
     sil = silences(src, -36, 0.1)
     sp_start = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0          # where speech really starts and ends
     sp_end = sil[-1][0] if sil and sil[-1][1] > d - 0.1 else d
+    # the recogniser stretches the last words into the closing hold: put them back before the measured end of speech,
+    # with each word as long as it is in the voice clip the take was made from
+    refd = [w[2] - w[1] for w in T[n]["words"]] if not T[n].get("estimated") and len(T[n]["words"]) == len(sw) else None
+    tm = settle(tm, sp_end, sw, refd)
     first, text = 0, T[n]["text"]
     if n in after:
         k = sw.index(after[n])

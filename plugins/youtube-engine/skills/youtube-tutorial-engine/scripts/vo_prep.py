@@ -7,7 +7,7 @@
 import difflib, json, os, statistics, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ytlib import project, read_beats, norm, load, run, dur, lufs, whisper_words, silences, align
+from ytlib import project, read_beats, norm, load, run, dur, lufs, whisper_words, silences, align, speech_end, settle
 
 P, a = project()
 speed = float(a[a.index("--speed") + 1]) if "--speed" in a else 1.15
@@ -17,18 +17,24 @@ beats = read_beats(f"{P}/vo/beats.txt"); TXT = dict(beats); B = [b for b, _ in b
 os.makedirs(f"{P}/assets/vo", exist_ok=True)
 T = load(f"{P}/timing.json", {})
 tempo = f"atempo={speed}," if abs(speed - 1) > 1e-3 else ""
+VOICE_LUFS = -15.0          # the level every guide assumes for the voice (music sits about 20 dB under it); generated voices arrive near -19
+LIMIT = "alimiter=limit=0.84:attack=2:release=40:level=false"      # keeps peaks under about -1.5 dBFS after the gain
+
+def level_to(path, target=VOICE_LUFS):
+    g = target - lufs(path); tmp = path + ".tmp.wav"
+    run("ffmpeg", "-v", "error", "-y", "-i", path, "-af", f"volume={g:.2f}dB,{LIMIT}", "-ar", "48000", tmp, check=True); os.replace(tmp, path)
+    return g
 
 def one(b, raw, level=None):
     out = f"{P}/assets/vo/{b}.wav"
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     run("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"{tempo}{trim},adelay=200:all=1,apad=pad_dur=0.14", "-ar", "48000", "-ac", "1", out, check=True)
-    if level is not None:
-        g = level - lufs(out); tmp = out + ".tmp.wav"
-        run("ffmpeg", "-v", "error", "-y", "-i", out, "-af", f"volume={g:.2f}dB", "-ar", "48000", tmp, check=True); os.replace(tmp, out)
+    level_to(out, level if level is not None else VOICE_LUFS)
     sw = [w for w in (norm(x) for x in TXT[b].split()) if w]
     tm, ratio = align(sw, whisper_words(out))
     if tm is None: sys.exit(f"{b}: whisper heard nothing in {raw}")
-    T[b] = {"dur": round(dur(out), 3), "text": TXT[b], "words": [[sw[i], round(tm[i][0], 3), round(tm[i][1], 3)] for i in range(len(sw))]}
+    d = dur(out); tm = settle(tm, speech_end(out), sw)
+    T[b] = {"dur": round(d, 3), "text": TXT[b], "words": [[sw[i], round(min(tm[i][0], d), 3), round(min(tm[i][1], d), 3)] for i in range(len(sw))]}
     print(f"{b}: {T[b]['dur']} s, {len(sw)} words, {ratio:.0%} heard exactly" + ("   ← listen to this one" if ratio < 0.9 else ""))
 
 mode = a[0]
@@ -45,6 +51,7 @@ elif mode == "beats":
 elif mode == "take":
     take = f"{P}/vo/take.wav"
     run("ffmpeg", "-v", "error", "-y", "-i", a[1], "-af", f"{tempo}anull", "-ar", "48000", take, check=True)
+    g = level_to(take); print(f"voice levelled to {VOICE_LUFS:.0f} LUFS ({g:+.1f} dB)")
     hyp = whisper_words(take)
     exp = [(b, w) for b, t in beats for w in (norm(x) for x in t.split()) if w]
     sm = difflib.SequenceMatcher(a=[w for _, w in exp], b=[w for w, _, _ in hyp], autojunk=False)
@@ -76,6 +83,14 @@ elif mode == "take":
             if ws and st < ws[-1][1]: st = min(ws[-1][1], en - 0.03)          # keep words in order
             ws.append([w, round(st, 3), round(en, 3)])
         miss = sum(1 for i, (bb, _) in enumerate(exp) if bb == b and i not in m)
+        # Time the words again from the cut clip: in a long take the recogniser bunches the first words after a long pause
+        # and stretches the last ones, and a cue on such a word lands up to a second off. Keep the take's timings if the clip hears less.
+        clip = f"{P}/assets/vo/{b}.wav"; sw = [w for w, _, _ in ws]; d = e0 - s0
+        tm2, r2 = align(sw, whisper_words(clip))
+        if tm2 and r2 >= 1 - miss / max(1, len(ws)) - 1e-9: tmb = tm2
+        else: tmb = [(x[1], x[2]) for x in ws]
+        tmb = settle(tmb, speech_end(clip), sw)
+        ws = [[sw[i], round(min(max(0.0, tmb[i][0]), d - 0.05), 3), round(min(max(tmb[i][1], tmb[i][0] + 0.05), d), 3)] for i in range(len(sw))]
         if miss > max(2, 0.25 * len(ws)): print(f"  ! {b}: {miss} of {len(ws)} words not heard as written: listen to this beat")
         T[b] = {"dur": round(e0 - s0, 3), "text": TXT[b], "words": ws}
     tot = sum(T[b]["dur"] for b in B); nw = len(exp)

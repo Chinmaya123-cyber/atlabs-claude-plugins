@@ -6,8 +6,8 @@ The voice is the product. Everything else sits far enough under it that a viewer
 
 | Element | Target |
 |---|---|
-| Whole video | −14 LUFS integrated, true peak under −1 dB |
-| Voice | The loudest thing, always |
+| Whole video | −14 LUFS integrated, true peak under −1 dB. `master.py <render>` sets this after the render |
+| Voice | The loudest thing, always. `vo_prep.py` levels it to −15 LUFS when it cuts the take (a generated voice arrives near −19) |
 | Music under voice | About 20 dB below the voice (a bed at roughly −34 to −36 LUFS under a −15 voice). If the person says the music is loud, go lower, not shorter |
 | Sound effects | Quiet accents: `S.fx` plays them at 0.2 to 0.35 volume. If you notice them, they are too loud |
 | Film inserts | The film's own mix at about 0.7 |
@@ -23,7 +23,7 @@ Generate with Atlabs `generate_music`, model `lyria_3_5` (about 2 credits a cue)
 
 > Instrumental only, no vocals, no choir. A warm, light underscore for a friendly tutorial: soft felt piano and plucked nylon guitar over a gentle brushed shuffle, 96 BPM, major key, steady and unhurried, no big build, no drops, no lead melody. Leaves room for a speaking voice.
 
-Level it and put it in `assets/music/bed.m4a`. If the video is longer than the cue, the build restarts it between sections (`music.restart`), or generate a second cue for the second half.
+Measure the cue (it has come back near −12 LUFS), lower it to about −35 (`ffmpeg -i cue.mp3 -af "volume=<−35 minus the measured figure>dB" …`, with a short fade in and out if you cut it), and put it in `assets/music/bed.m4a`. If the video is longer than the cue, the build restarts it between sections (`music.restart`), or generate a second cue for the second half.
 
 **The trailer cue** (only for a trailer hook): a build with one clear final hit.
 

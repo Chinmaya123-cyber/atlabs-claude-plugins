@@ -98,7 +98,7 @@ A 5 to 6 minute tutorial with about 40 seconds of host on camera is roughly 125 
 
 - `skills/youtube-tutorial-engine/SKILL.md`: the stages and approval gates.
 - `references/`: thirteen guides: setup, intake, scriptwriting, hook and trailer, host, MiniMax H3 lip sync, voice, build, sound, checks, packaging, costs, team studio.
-- `scripts/`: project scaffold, length estimate, voice cutting, host take processing, lip-sync check, trailer builder, reference analysis, QA, publish kit, the team studio.
+- `scripts/`: project scaffold, length estimate, voice cutting and levelling, host take processing, lip-sync check, trailer builder, reference analysis, final loudness, QA, publish kit, the team studio.
 - `assets/`: the HyperFrames project template, Riley's host photo, fonts and a few sounds made for it.
 - `evals/`: the test cases the skill is checked against.
 

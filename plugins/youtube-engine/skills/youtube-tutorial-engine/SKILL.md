@@ -118,7 +118,7 @@ Fill the budget table from [references/costs.md](references/costs.md) for this s
 
 ## Stage 5 · Voice
 
-One `generate_voice` call for the whole script, sped to 1.15×, cut into beats with word timings by `vo_prep.py`. Voice codes, the pause tags, line replacements and the listen-back check: [references/voice.md](references/voice.md). Rebuild: every scene now lands on the real words. Measure the real length against the plan before going on.
+One `generate_voice` call for the whole script, sped to 1.15×, levelled, and cut into beats with word timings by `vo_prep.py`. Voice codes, the pause tags, line replacements and the listen-back check: [references/voice.md](references/voice.md). Rebuild: every scene now lands on the real words. Measure the real length against the plan before going on.
 
 ## Stage 6 · Host takes with MiniMax H3
 
@@ -139,7 +139,7 @@ Music from Atlabs (`lyria_3_5`, instrumental written into the prompt), kept abou
 
 ## Stage 9 · Render, check, deliver (Gate 4)
 
-Check free disk space again (a render needs about 8 GB). Render once, run the checks in [references/qa.md](references/qa.md) (`qa.py`, `facecheck.py`, a look at snapshot sheets), fix what they find, then send the file itself, the local Studio timeline and, if asked, a private share link. Report what was verified and what was not. Expect notes on the hook first: its music, pace and hand-off into the host are what people react to.
+Check free disk space again (a render needs about 8 GB). Render once, set the delivery loudness with `master.py`, run the checks in [references/qa.md](references/qa.md) (`qa.py`, `facecheck.py`, a look at snapshot sheets), fix what they find, then send the file itself, the local Studio timeline and, if asked, a private share link. Report what was verified and what was not. Expect notes on the hook first: its music, pace and hand-off into the host are what people react to.
 
 ## Stage 10 · Packaging
 

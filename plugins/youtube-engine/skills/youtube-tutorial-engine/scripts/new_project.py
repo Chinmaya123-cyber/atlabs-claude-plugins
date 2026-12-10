@@ -39,7 +39,9 @@ if lens:
     ep = json.load(open(f"{dst}/episode.json")); ep.setdefault("sfx", {}).setdefault("len", {}).update(lens); json.dump(ep, open(f"{dst}/episode.json", "w"), indent=2)
 quiet = [k for k in UI if not os.path.exists(f"{dst}/assets/sfx/{k}.mp3")]
 em = f"{dst}/EPISODE.md"
-if os.path.exists(em): open(em, "w").write(open(em).read().replace("<title>", title, 1))
+if os.path.exists(em):
+    log = open(em).read().replace("<title>", title, 1)      # read first: opening for writing empties the file
+    open(em, "w").write(log)
 print("the sample script that comes with the template (replace it with yours):", flush=True)
 subprocess.run([sys.executable, "-I", f"{H}/beats_to_timing.py", "--project", dst])
 print(f"""created {dst}

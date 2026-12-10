@@ -83,7 +83,7 @@ export const out = (sel, t, { dy = -20, d = 0.3 } = {}) => `tl.to("${sel}", { op
 
 // a mounted painted print
 export const print = (id, src, { x, y, w, h, label = "", video = null, op = 0 }) =>
-  `<div class="print" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}">${
+  `<div class="print" data-layout-allow-overflow id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}">${
     video
       ? `<video id="${id}-v" class="clip" src="${video.src}" muted playsinline data-start="${r3(video.start)}" data-duration="${r3(video.dur)}" data-media-start="${r3(video.from)}" data-track-index="${video.lane ?? 2}"></video>`
       : `<img src="${src}" />`
@@ -159,7 +159,7 @@ export const rule = (id, num, text, t0) => {
 
 // wipe from one image to another inside a print (clip-path reveal left → right)
 export const wipe = (id, a, b, { x, y, w, h, label = "" }) =>
-  `<div class="print" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:0"><div class="abs" style="left:12px;top:12px;right:12px;bottom:12px;overflow:hidden;border-radius:2px">
+  `<div class="print" data-layout-allow-overflow id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:0"><div class="abs" style="left:12px;top:12px;right:12px;bottom:12px;overflow:hidden;border-radius:2px">
   <img src="${a}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
   <img id="${id}-b" src="${b}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0)" />
   <div id="${id}-bar" class="abs" style="top:0;bottom:0;left:0;width:5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,0.4);opacity:0"></div></div>${label ? `<div class="label" id="${id}-lb">${label}</div>` : ""}</div>`;

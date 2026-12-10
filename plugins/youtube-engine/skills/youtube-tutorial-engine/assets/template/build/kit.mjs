@@ -25,14 +25,14 @@ let lane = 20;
 export const vprint = (id, n, { x, y, w, h = P16(w), start, from = 0, dur, label = "", op = 0, still = false, src, clipDur }) => {
   const d = r3(Math.min(dur ?? 99, (clipDur ?? CLIPDUR[n] ?? 5) - from - 0.08));
   return {
-    html: `<div class="print" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}"><div class="abs" style="left:12px;top:12px;right:12px;bottom:12px;overflow:hidden;border-radius:2px">
+    html: `<div class="print" data-layout-allow-overflow id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}"><div class="abs" style="left:12px;top:12px;right:12px;bottom:12px;overflow:hidden;border-radius:2px">
   <img src="${SHL(n)}" style="${cover}" />${still ? `<img id="${id}-st" src="${SHF(n)}" style="${cover}" />` : ""}
   <video id="${id}-v" class="clip" src="${src ?? SHV(n)}" muted playsinline data-start="${r3(start)}" data-duration="${d}" data-media-start="${r3(from)}" data-track-index="${lane++}" style="${cover}"></video></div>${label ? `<div class="label" id="${id}-lb">${label}</div>` : ""}</div>`,
     js: still ? `tl.set("#${id}-st", { opacity: 0 }, ${r3(start + 0.15)});\n` : "",
   };
 };
 export const sprint = (id, src, { x, y, w, h = P16(w), label = "", op = 0 }) =>
-  `<div class="print" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}"><img src="${src}" />${label ? `<div class="label" id="${id}-lb">${label}</div>` : ""}</div>`;
+  `<div class="print" data-layout-allow-overflow id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op}"><img src="${src}" />${label ? `<div class="label" id="${id}-lb">${label}</div>` : ""}</div>`;
 
 // eyebrow + serif headline that rises word by word
 export const head = (id, eyebrow, text, t0, { x = 110, y = 140, size = 76, w = 1200, align = "left" } = {}) => {

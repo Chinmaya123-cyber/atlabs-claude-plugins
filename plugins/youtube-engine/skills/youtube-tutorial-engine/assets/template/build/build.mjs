@@ -239,7 +239,9 @@ if (CAPC) {
     ws.forEach((w, k) => {
       g.push(k);
       const gap = k < ws.length - 1 ? ws[k + 1][1] - w[2] : 9;
-      if (g.length >= maxN || /[.,!?;:]["')]?$/.test(show[k]) || gap > 0.35) { groups.push(g); g = []; }
+      // a full group of quick words ("This is a") would flash by: let it take up to two more words until it has been up for 0.45 s
+      const held = (k < ws.length - 1 ? ws[k + 1][1] : w[2]) - ws[g[0]][1];
+      if ((g.length >= maxN && (held >= 0.45 || g.length >= maxN + 2)) || /[.,!?;:]["')]?$/.test(show[k]) || gap > 0.35) { groups.push(g); g = []; }
     });
     if (g.length) groups.push(g);
     groups.forEach((gr, gi) => {
