@@ -19,10 +19,15 @@ if [ -x "$PY" ] && "$PY" -c "import cv2, numpy" 2>/dev/null; then say ok "python
 echo "HyperFrames"
 if have npx; then hv=$(npx --yes hyperframes@0.9.93 --version 2>/dev/null | tail -1); if [ -n "$hv" ]; then say ok "hyperframes CLI" "$hv (pinned in each project)"; else say no "hyperframes CLI" "npx --yes hyperframes@0.9.93 --version failed: check the network, then run: npx --yes hyperframes@0.9.93 doctor"; fi; else say no npx "comes with node"; fi
 if ls "$HOME"/.claude/plugins/cache/hyperframes >/dev/null 2>&1 || [ -d "$HOME/.claude/skills/hyperframes" ]; then say ok "hyperframes skills" "load /hyperframes before editing compositions"; else say no "hyperframes skills" "the person runs: npx hyperframes skills update   (or installs the HyperFrames plugin), then starts a new session"; fi
+echo "Real screens (only for tutorials that show the product: references/ui-capture.md)"
+if [ -d "$HOME/.youtube-engine/node_modules/playwright-core" ] || [ -d "$HOME/.youtube-engine/node_modules/playwright" ]; then say ok "capture library" "playwright"; else printf "  -        %-22s %s\n" "capture library" "the person runs: npm install --prefix ~/.youtube-engine playwright-core   (about 10 MB, no browser download)"; fi
+if [ -d "/Applications/Google Chrome.app" ] || have google-chrome; then say ok "Google Chrome" "the capture drives it with its own profile"; else printf "  -        %-22s %s\n" "Google Chrome" "install Chrome, or: npx --yes playwright install chromium"; fi
+if [ -d "$HOME/.youtube-engine/browser-profile/Default" ]; then say ok "capture sign-in" "a profile exists (the sign-in is checked when a page opens)"; else printf "  -        %-22s %s\n" "capture sign-in" "the person runs: node $(cd "$(dirname "$0")" && pwd)/ui_capture.mjs login   and signs in to Atlabs in the window"; fi
 echo "Disk"
 free=$(df -g "$HOME" | awk 'NR==2{print $4}'); if [ "${free:-0}" -ge 8 ]; then say ok "free space" "${free} GB"; else say no "free space" "${free} GB free: a 5-minute render needs about 8 GB with --workers 1, about 15 GB with 2 workers. Scripting, voice and the animatic work with less"; fi
 echo "Accounts (checked by Claude, not by this script)"
 echo "  -        Atlabs connector       call get_account: it must answer and show the credit balance"
+echo "  -        Project access         the Atlabs project being taught opens in that account (its owner shares or clones it)"
 echo "  -        HeyGen sign-in         only for a share link or reverse-any-video: npx --yes hyperframes@0.9.93 auth status"
 echo; echo "$ok ready, $bad missing"
 [ "$bad" -eq 0 ]

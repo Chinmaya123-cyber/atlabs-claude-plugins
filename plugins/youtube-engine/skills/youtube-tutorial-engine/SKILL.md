@@ -1,6 +1,6 @@
 ---
 name: youtube-tutorial-engine
-description: Produce a complete long-form YouTube tutorial for Atlabs from one idea, an Atlabs story link or a reference video. An AI host (Riley by default) on camera with exact lip sync from MiniMax H3, voice-over, real product UI and film b-roll as HyperFrames motion graphics keyed to the spoken word, an opening hook or trailer with dynamic captions, music and sound, then thumbnails, titles, description and chapters. Runs as a guided production with approval gates (brief and options, screenplay, credit budget, first cut). Use it whenever someone wants a YouTube tutorial, explainer, "how this was made" breakdown, feature walkthrough or channel episode with a host, says "make a video like the Barnacle Bay or Last Ember tutorial", "a Riley video", "script for a YouTube video", "a hook for the first 10 seconds", "lip-sync the host", "MiniMax H3 prompt for the avatar", "thumbnail, title and description for my tutorial", or wants to change the host's look or add a new host persona, even if they do not name this skill.
+description: Produce a complete long-form YouTube tutorial for Atlabs from one idea, an Atlabs project link or a reference video, then cut it into vertical shorts. An AI host (Riley by default) on camera with exact lip sync from MiniMax H3, voice-over, the real Atlabs project screens captured from the shared project link and animated with zooms, cursor, clicks and highlights, film b-roll as HyperFrames motion graphics keyed to the spoken word, an opening hook or trailer with dynamic captions, music and sound, then thumbnails, titles, description and chapters, and 9:16 clips for Reels, Shorts and TikTok with platform safe zones, a different hook and caption style per clip. Runs as a guided production with approval gates (brief and options, screenplay, credit budget, first cut). Use it whenever someone wants a YouTube tutorial, explainer, "how this was made" breakdown, feature walkthrough or channel episode with a host, says "make a video like the Barnacle Bay or Last Ember tutorial", "a Riley video", "script for a YouTube video", "a hook for the first 10 seconds", "lip-sync the host", "MiniMax H3 prompt for the avatar", "thumbnail, title and description for my tutorial", "show the real Atlabs UI with zooms", "capture the project screens", "turn the tutorial into shorts", "clip this video for Reels and TikTok", "9:16 cut with captions", or wants to change the host's look or add a new host persona, even if they do not name this skill.
 ---
 
 # YouTube tutorial engine
@@ -15,16 +15,18 @@ intake → research + options ───────────────▶ G
        → budget ───────────────────────────▶ GATE 3 credits    (nothing is paid for before this)
        → voice → host takes → scenes + hook → sound → render + checks ▶ GATE 4 first cut
        → thumbnails, titles, description, chapters → episode log
+       → on a yes: vertical shorts (one lesson each, own hook and captions, safe zones)
 ```
 
 ## Rules that hold all the way through
 
 - **Script before sound, quote before spend.** No voice, image, video or music call until the screenplay is approved and the person has said yes to a credit estimate. Generations cannot be refunded, and a changed line after the voice is recorded costs a re-record plus a new host take.
-- **Only real things on screen.** Show the real product UI, the real prompt, the real film and real numbers. Confirm a number or claim (credits spent, shot count, "one page") before the script promises it; a promise that turns out false means cutting a recorded line later. The examples in these guides come from past episodes: borrow their shape, never their facts.
+- **Say what you will need before you start.** In the first message of a first run, list the access and permissions this request needs (Atlabs sign-in, access to the project, tool installs, Claude's permission prompts, the capture sign-in for real screens, the team folder): the table is at the top of [references/setup.md](references/setup.md). Signing in, installing and approving prompts are the person's steps; never do them for the person or loosen their settings.
+- **Only real things on screen.** Show the real product UI, captured from the project itself ([references/ui-capture.md](references/ui-capture.md)), the real prompt, the real film and real numbers. Confirm a number or claim (credits spent, shot count, "one page") before the script promises it; a promise that turns out false means cutting a recorded line later. The examples in these guides come from past episodes: borrow their shape, never their facts.
 - **The host is an AI avatar and says so.** The description carries "Riley is the Atlabs AI host." and YouTube's altered or synthetic content label is switched on. The host never claims a job, client, award or physical act an avatar cannot have.
 - **A reference video lends structure, never content.** Measure its pacing, borrow the shape, write everything new. Never name the reference creator in a script, file name, description or thumbnail.
 - **The person's material stays private.** Do not put names, emails or story links into outside services beyond the calls this pipeline needs.
-- **One version.** Deliver the main video in 16:9. Offer Shorts, teasers or other cuts, and make them only on a yes.
+- **One version.** Deliver the main video in 16:9. Offer Shorts, teasers or other cuts, and make them only on a yes (Stage 12).
 - **Verify, then say.** Every claim in the hand-over ("lip sync is within a frame", "all lines present") comes from a check you ran. You cannot hear the mix: say so and ask the person to judge music and sound by ear.
 - **Gates can be answered early, never skipped.** If the person already answered ("defaults for everything", "go with your recommendation"), send a short recap of what you are assuming and carry on. A blanket answer covers the picks at Gate 1 only: the screenplay still needs its own approval once it exists (nobody can approve words they have not seen), and the credit gate always needs its own yes to a stated total. When the person is away, keep doing the free, local work (research, script, animatic, budget table) and stop at the first gate they have not answered.
 
@@ -55,12 +57,14 @@ A shared folder holds what the whole team needs: the hosts with their approved p
 | A host take or an H3 prompt | Stage 6 | the line, the host photo, the voice clip (or estimates, labelled as such) |
 | A new look or a new host | [host.md](references/host.md) sections 4 and 5, then Stage 6 for the pilot | the episode it is for (a look belongs to the first episode that uses it), the owner's yes to the photo |
 | Fixes to a cut | Stages 7 to 9 | the project folder; load the `hyperframes` skill |
+| Real product screens in a video ("show the Atlabs UI", "zoom into the editor") | [ui-capture.md](references/ui-capture.md), then Stage 7 | the project link, the capture library, one sign-in by the person in the capture window |
+| Shorts, Reels, TikToks from a finished video | Stage 12 | the project folder (or just the video file) and the approved render; no credits |
 | Thumbnails, titles, description, captions | Stage 10, then 11 | the project folder and the approved render (ask which file it is); the connector only to read the film's prompt or screenplay, or when art is generated; the team studio for the board |
 | "What is the team making?", "who has the Cut Room video?", "which hosts do we have?" | The team studio | `studio.py board`, `find`, `hosts` |
 
 ## Stage 0 · Setup (once per computer)
 
-Run `bash <skill>/scripts/check_setup.sh`. It lists what is ready and the exact fix for what is not; it installs nothing. Then call the Atlabs connector's `get_account`: it must answer with a credit balance. If the account's name is not the person you are working with, say so before any quote: the budget is that account's credits. Then `python3 <skill>/scripts/studio.py where`: join or start the team studio now and set the person's name (`studio.py me "Name"`), so the episode is on the board from the first day. Read [references/setup.md](references/setup.md) when anything is missing (Atlabs connector, HyperFrames CLI and skills, ffmpeg, whisper, the Python venv, disk space, HeyGen sign-in for share links). Installing software and signing in are the person's steps: give them the command and wait. Low disk space does not block scripting or the animatic; say so and carry on.
+Start by telling the person what this work will ask of them: the access and permissions table at the top of [references/setup.md](references/setup.md), trimmed to what their request needs. Then run `bash <skill>/scripts/check_setup.sh`. It lists what is ready and the exact fix for what is not; it installs nothing. Then call the Atlabs connector's `get_account`: it must answer with a credit balance. If the account's name is not the person you are working with, say so before any quote: the budget is that account's credits. Then `python3 <skill>/scripts/studio.py where`: join or start the team studio now and set the person's name (`studio.py me "Name"`), so the episode is on the board from the first day. Read [references/setup.md](references/setup.md) when anything is missing (Atlabs connector, HyperFrames CLI and skills, ffmpeg, whisper, the Python venv, disk space, HeyGen sign-in for share links). Installing software and signing in are the person's steps: give them the command and wait. Low disk space does not block scripting or the animatic; say so and carry on.
 
 Before designing scenes or changing the build (Stage 7 on), load the `hyperframes` skill (`/hyperframes`, or `hyperframes:hyperframes` when it is installed as a plugin). It holds the render contract this build relies on. The silent animatic does not need it.
 
@@ -69,7 +73,7 @@ Before designing scenes or changing the build (Stage 7 on), load the `hyperframe
 Start by asking what they want to make. Ask everything in one message (use the question tool when there is one), offer a default for each, and skip what they already told you. The message, and what to do with partial briefs: [references/intake.md](references/intake.md).
 
 1. **The idea.** What should the viewer be able to do after watching? Or: which Atlabs story or feature is this about?
-2. **Source material.** An Atlabs story link or id (it must be in their account, or shared or cloned into it), the finished film file, screen recordings, a draft script, notes.
+2. **Source material.** The Atlabs project link (the link icon beside the project's title) or story id; the project must be in their account, or shared or cloned into it. The link is also where the real screens are captured from. Then the finished film file, screen recordings, a draft script, notes.
 3. **Viewer and channel.** Who watches, what they already know, which channel.
 4. **Reference video** for script style and pacing (optional). A file is best. Structure only.
 5. **Length and format.** Default 5 to 6 minutes.
@@ -82,7 +86,8 @@ Start by asking what they want to make. Ask everything in one message (use the q
 Do the reading yourself, then come back with choices, not questions. Start with `studio.py find <subject or story id>` and the board's lessons list.
 
 - **The story.** Read it through the Atlabs connector (`get_story`, `get_screenplay`, `get_story_assets`, the cast, location and product lists; look at stills with `view_media`). Save the original prompt and count its words (it goes to `reference/page.txt` in the project; when Gate 1 is still open, create the project early, it is free: Stage 3's first command). Note the strongest shots and the surprising decision. Three things the connector cannot tell you, so ask for them on the options page: what went wrong and how it was fixed, what the film cost, and where the finished film file is (a story often has no export, and the finished cut may differ from the story).
-- **A product feature.** The connector reads stories, not product screens. Get the real click path before writing lines about it: [references/intake.md](references/intake.md) says how.
+- **The real screens.** Open the project link in the capture browser and look around (`ui_capture.mjs probe`) before writing a line about the product: what each screen is called, what is on it, the real click path. Note which screens the script will show; they are captured at Stage 7. This needs the person's one-time sign-in in the capture window, so ask for it now: [references/ui-capture.md](references/ui-capture.md).
+- **A product feature.** The connector reads stories, not product screens. Get the real click path the same way, or as [references/intake.md](references/intake.md) says.
 - **The reference.** `python3 <skill>/scripts/analyze_reference.py <file> --out <folder>` gives cut rhythm, speech rate, the transcript by phrase and three frame sheets. Look at the sheets; do not guess from memory. A link needs the person's file or their OK to download it.
 - **Then present, with one recommendation each:**
   - two or three **angles**: working title, the promise in one sentence, the thumbnail idea
@@ -135,7 +140,7 @@ Two things decide whether the lips match in the final video:
 
 ## Stage 7 · Scenes and the hook
 
-Design one scene per beat in `build/scenes.mjs` (patterns to copy are in `build/scenes.examples.mjs`), every entrance keyed to a spoken word, following the picture column of the screenplay and the motion rules in [references/build.md](references/build.md). Replace the sample data in `build/film.json` with this episode's. Build the opening from the hook the person chose ([references/hook-trailer.md](references/hook-trailer.md)); a film trailer is cut by `trailer.py` from a beat-grid plan. After every change: `node build/build.mjs`, then `hyperframes check`, then snapshot the moments you touched and look at them.
+Capture the product screens the script shows first: write `ui/plan.json`, run `ui_capture.mjs shoot`, and look at every picture ([references/ui-capture.md](references/ui-capture.md)). Then design one scene per beat in `build/scenes.mjs` (patterns to copy are in `build/scenes.examples.mjs`), every entrance keyed to a spoken word. Product beats use `screen()` from `build/screen.mjs`: the real screen in a browser window with a camera that zooms to the control being talked about, a cursor that glides and clicks, the next captured state swapping in, outlines, a spotlight and handwritten notes. All of it follows the picture column of the screenplay and the motion rules in [references/build.md](references/build.md). Replace the sample data in `build/film.json` with this episode's. Build the opening from the hook the person chose ([references/hook-trailer.md](references/hook-trailer.md)); a film trailer is cut by `trailer.py` from a beat-grid plan. After every change: `node build/build.mjs`, then `hyperframes check`, then snapshot the moments you touched and look at them.
 
 ## Stage 8 · Sound
 
@@ -153,6 +158,10 @@ Once the cut is approved, find out which file is the approved render, then offer
 
 Finish with the team: `studio.py sync <slug> --project <folder>`, the final status and links (`published` waits for the live YouTube link), and a `studio.py lesson` for each thing worth keeping. Before the last sync, bring `SCRIPT.md` in line with the cut: note at its top what changed after recording, so the studio's copy is not mistaken for what was said. Fill `EPISODE.md` in the project as you go and finish it here (a project without one: copy `<skill>/assets/template/EPISODE.md`, fill it from the card, the script, the build files and the story, write "not recorded" where nothing exists, and never invent a gate choice or a prompt): what the video is, the choices made at each gate, credits spent against the cap, every generation prompt that worked, what failed and the fix, and the person's notes on the cut in their own words. The next episode starts by reading the last log, so the same note is never given twice.
 
+## Stage 12 · Shorts (only on a yes)
+
+When the long video is approved, offer vertical clips for Reels, YouTube Shorts and TikTok; make them when the person asks or says yes. They are cut from the finished render, so they cost nothing. `shorts.py moments` lists what is said and when; choose three to six moments that each teach one thing on their own; write `shorts/plan.json` with a different hook, caption style and camera views for each; then `build --check`, look at the first frame of every clip, `render`, `check`, and `kit`. Words stay inside the area all three apps leave clear (288 to 1248 px down, 120 to 888 px across, 780 px below the 840 px line), which the build and the HyperFrames check both enforce. Show the chosen lessons and hooks before rendering, send the clips as files with the posting kit, and leave uploading to the person. Everything is in [references/shorts.md](references/shorts.md).
+
 ## Reference files
 
 | Read | When |
@@ -164,9 +173,11 @@ Finish with the team: `studio.py sync <slug> --project <folder>`, the final stat
 | [host.md](references/host.md) | Riley's persona and voice rules; changing setting or outfit; adding a host |
 | [h3-lipsync.md](references/h3-lipsync.md) | Writing the MiniMax H3 prompt, durations, audio reference, sync checks |
 | [voice.md](references/voice.md) | Recording, cutting and replacing voice lines |
+| [ui-capture.md](references/ui-capture.md) | Showing the real Atlabs project screens: what the person must do, the capture plan, `screen()` camera moves, what the capture refuses to click |
 | [build.md](references/build.md) | Project layout, `episode.json`, scene API, design system, motion rules, render, preview, publish |
 | [sound.md](references/sound.md) | Music, effects, levels |
 | [qa.md](references/qa.md) | The checks before any cut is sent |
 | [packaging.md](references/packaging.md) | Thumbnails, titles, description, chapters, captions, upload checklist |
+| [shorts.md](references/shorts.md) | Vertical clips from the finished video: choosing moments, the plan, hook and caption styles, camera views, safe zones, checks, posting |
 | [costs.md](references/costs.md) | Credit prices, estimating before the voice exists, fitting a small cap |
 | [team.md](references/team.md) | The shared studio: hosts and looks library, episode cards and the board, duplicate checks, lessons, what to sync |

@@ -26,6 +26,9 @@ The video is one HyperFrames project (HTML rendered to video). Nothing is edited
   build/scenes.mjs     one function per beat (starts with only the end card)     ← you edit
   build/scenes.examples.mjs   patterns to copy from; not used by the build
   build/film.json      data for the film helpers (the page text, step bar, timeline, clip lengths): sample data, replace it   ← you edit
+  build/screen.mjs     real product screens with a camera: zoom, cursor, click, swap, outline (ui-capture.md)
+  ui/plan.json         which product screens to capture, and the named targets on them      ← you edit
+  ui/shots.json        written by the capture: every screen's size and target boxes
   build/beats.json     written by the build: every segment's start and length (the checks and the publish kit read it)
   reference/           the source prompt (page.txt), reference analysis, screenshots
   host/                the host photo, and host.json (voice code, prompt slots) when it came from the team studio
@@ -34,7 +37,8 @@ The video is one HyperFrames project (HTML rendered to video). Nothing is edited
   timing.json          word timings of the voice (vo_prep.py writes it)
   host_timing.json     word timings of the host takes (prep_host_audio.py writes it)
   host/                host photo, H3 takes (h3_<id>.mp4), prompts
-  assets/vo|host|film|music|trailer|sfx|img|brand|fonts
+  assets/vo|host|film|music|trailer|sfx|img|brand|fonts|ui
+  shorts/              vertical clips cut from the finished render (shorts.md)
   index.html, compositions/    generated. Never edit.
   renders/, snaps/, publish/
 ```
@@ -153,7 +157,7 @@ On-camera beats have three layers: the take, the scene's graphics, then a cutout
 ## 8. Film inserts and real UI
 
 - Film b-roll: put shot clips in `assets/film/` and show them with `vprint` (a playing print) or full frame with a `{film}` insert when the viewer should watch and listen.
-- Product UI: rebuild the real screen in HTML from a screenshot (labels word for word, real colours), or use a real screen recording as a clip. Never invent a button, a price or a setting. Hide personal details (emails, account names, balances) in anything recorded.
+- Product UI: show the real screens. Capture them from the project link with `scripts/ui_capture.mjs` and move them with `screen()` from `build/screen.mjs`: zoom to the control being talked about, glide the cursor, click, swap to the next state, outline, spotlight, a handwritten note, each on its spoken word. The whole method is in [ui-capture.md](ui-capture.md). When a capture is not possible, use the person's own screenshots or a screen recording the same way; rebuild a screen in HTML (`appWin` in `kit.mjs`) only for a simplified diagram of it, labels word for word. Never invent a button, a price or a setting. Hide personal details (emails, account names, balances, other projects) in anything captured or recorded.
 - Prompts and scripts shown on screen are the real ones, shortened only by cutting whole lines.
 
 ## 9. Check, look, preview, render, share

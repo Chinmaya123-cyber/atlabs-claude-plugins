@@ -84,3 +84,18 @@ SC.R3 = ({ c, fx, id }) => {
   };
 };
 
+
+// ---- Real product screens with a camera (references/ui-capture.md). Needs: import { screen } from "./screen.mjs";
+// The shots and targets come from ui/plan.json, captured by scripts/ui_capture.mjs into assets/ui/ and ui/shots.json.
+// EX.realScreen = ({ c, fx, id }) => {
+//   const s = screen(id, "editor", { fx });           // the first captured state
+//   s.show(0.1);
+//   s.zoom("scene3", c("scene"));                     // ease in on the card being talked about
+//   s.box("scene3", c("scene") + 0.5);
+//   s.click("editMotion", c("motion"));               // the cursor glides over and clicks
+//   s.swap("prompt", c("motion") + 0.12);             // the next captured state
+//   s.zoom("promptBox", c("prompt"));
+//   s.label("promptBox", "the real prompt", c("prompt") + 0.3, { side: "right" });
+//   s.wide(c("then"));
+//   return s.done();
+// };

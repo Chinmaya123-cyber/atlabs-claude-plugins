@@ -9,7 +9,7 @@ Send one message. Give a default for each so a busy person can answer "defaults,
 > To set this up I need a few things. Defaults in brackets: say "defaults" for any you don't mind.
 >
 > 1. **What is the video about, and what should a viewer be able to do after it?** An idea, an Atlabs story link, or a feature name is enough.
-> 2. **What can I work from?** An Atlabs story link (it needs to be in your account, or shared or cloned into it), screen recordings, a draft script, notes.
+> 2. **What can I work from?** The Atlabs project link (the link icon beside the project's title; the project needs to be in your account, or shared or cloned into it), screen recordings, a draft script, notes. With the link I show the project's real screens in the video; that needs one sign-in from you in a capture window.
 > 3. **Who is watching?** [People new to AI video who have never used Atlabs. US English.]
 > 4. **A reference video** whose script or pacing you like? A file works best. I only study its structure. [None]
 > 5. **Length?** [5 to 6 minutes]
@@ -18,6 +18,8 @@ Send one message. Give a default for each so a busy person can answer "defaults,
 > 8. **Credit cap, deadline, and where things are kept?** [I'll quote before spending anything; projects in `~/atlabs-tutorials`; the team's shared studio folder, if this computer has not joined it yet.]
 
 If they already answered most of it ("defaults for everything else"), do not send the questions and wait. Send five lines saying what you are assuming, and go straight to research.
+
+**The project link shows the real screens.** The same link that names the story also opens the project's editor in a browser. Plan the screens the script will show (storyboard, cast, a motion prompt, the editor) and capture them: [ui-capture.md](ui-capture.md). Tell the person at intake what that needs from them (one small install, one sign-in in a capture window), so it is not a surprise later.
 
 **A story link or id.** Confirm the connector can open it before anything else (`get_story` with the full id). People paste the first eight characters of an id, which the tools do not resolve: search `list_stories` by the film's name and use the full id it returns before concluding anything is missing. Only if the name search also finds nothing, say so plainly and ask them to share or clone the story into the signed-in account.
 

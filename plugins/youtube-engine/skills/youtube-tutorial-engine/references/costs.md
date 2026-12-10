@@ -76,3 +76,7 @@ Keep the retake allowance: dropping it is how budgets get broken. A useful floor
 - Three paid attempts at the same thing is the limit without asking.
 - Record every spend in `EPISODE.md` as it happens: what, how many credits, kept or discarded.
 - Other paid services (HeyGen credits for reverse-any-video or style sampling, fal, ElevenLabs direct) are not part of this pipeline. Use them only if the person asks, with their own quote.
+
+## Real screens and shorts
+
+Capturing product screens and cutting vertical shorts from the finished render are local and free. A short only costs credits when it gets something new that is generated: a spoken hook that is not in the long video (voice, plus a host take when the host says it on camera). Quote that like any other take.

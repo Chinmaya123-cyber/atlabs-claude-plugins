@@ -1,6 +1,6 @@
 # YouTube engine
 
-Make a complete YouTube tutorial from one idea, with Claude as the producer: an AI host on camera with exact lip sync, voice-over, real product UI and film b-roll as motion graphics, an opening hook, music and sound, then the thumbnail, titles, description and chapters. A shared team studio keeps everyone's hosts, episodes, credits and lessons in one place.
+Make a complete YouTube tutorial from one idea, with Claude as the producer: an AI host on camera with exact lip sync, voice-over, the real Atlabs project screens with zooms and a cursor, film b-roll as motion graphics, an opening hook, music and sound, then the thumbnail, titles, description and chapters. When the long video is done, it can be cut into vertical shorts for Reels, YouTube Shorts and TikTok. A shared team studio keeps everyone's hosts, episodes, credits and lessons in one place.
 
 You approve at four points. Nothing is generated before you approve the script, and nothing is paid for before you approve the credit estimate. Host lip sync uses MiniMax H3 Max at 1080p by default; the estimate names that model and resolution, and Claude asks for your yes to them before the first take.
 
@@ -8,6 +8,7 @@ You approve at four points. Nothing is generated before you approve the script, 
 your idea → options (angle, format, hook, host look) → screenplay → credit estimate
           → voice → host takes → motion graphics + hook → sound → checked first cut
           → thumbnails, titles, description, chapters → team board
+          → if you want them: vertical shorts, one lesson each
 ```
 
 ## Commands
@@ -19,6 +20,8 @@ your idea → options (angle, format, hook, host look) → screenplay → credit
 | `/youtube-engine:script` | Get only the screenplay (brief, options, script, silent animatic). Spends nothing |
 | `/youtube-engine:hook` | Three ideas for the first 10 to 15 seconds, shot by shot |
 | `/youtube-engine:host` | A lip-synced host take, the MiniMax H3 prompt for one, or a new look or host |
+| `/youtube-engine:screens` | Capture the real screens of an Atlabs project from its link and animate them: zoom, cursor, click, highlight |
+| `/youtube-engine:shorts` | Turn a finished tutorial into 9:16 clips for Reels, Shorts and TikTok, each with its own hook and captions |
 | `/youtube-engine:package` | Thumbnails, titles, description, chapters and captions for a finished video |
 | `/youtube-engine:board` | What the team has made, who is making what, which hosts exist, lessons learned |
 
@@ -29,7 +32,7 @@ For a new tutorial Claude asks for anything missing in one message:
 | It asks | Default if you say "defaults" |
 |---|---|
 | What the video is about, and what viewers should be able to do after | (needed) |
-| An Atlabs story link, recordings or notes to work from | (needed for "how this was made") |
+| The Atlabs project link, recordings or notes to work from | (needed for "how this was made"; the link is also where the real screens come from) |
 | Who is watching | New to AI video, US English |
 | A reference video for script style and pacing | None |
 | Length | 5 to 6 minutes |
@@ -53,7 +56,34 @@ For a new tutorial Claude asks for anything missing in one message:
 3. **Add the HyperFrames skills:** `/plugin marketplace add heygen-com/hyperframes`, then `/plugin install hyperframes@hyperframes`, then a new session.
 4. **Run `/youtube-engine:setup`.** Claude checks the tools (Node 20+, ffmpeg, whisper.cpp with its speech model, Python, and on macOS the Xcode command line tools), gives you the exact install command for anything missing, and connects the team studio.
 
+5. **Only for tutorials that show the product's real screens:** one small install, then one sign-in in a capture window that opens on your computer. You sign in yourself; Claude never sees the password.
+
+   ```bash
+   npm install --prefix ~/.youtube-engine playwright-core
+   ```
+
 Optional: sign in to HeyGen (`npx --yes hyperframes@0.9.93 auth login`) for private share links to the editable project.
+
+## What Claude will ask you for
+
+Claude lists these in its first message, so nothing stops half-way. They are the same on every team member's Claude account.
+
+| You will be asked to | Why |
+|---|---|
+| Sign in to Atlabs in Claude (`/mcp` → atlabs) | Reading the project; voice, host takes and music with your credits. Every paid call is quoted first |
+| Have the project in that account | A project link alone is not access: its owner shares or clones it to you |
+| Approve Claude's permission prompts | It runs `node`, `python3`, `ffmpeg` and `npx hyperframes` and writes files in your projects folder. You can allow these for the project in your own Claude settings; Claude does not change your settings |
+| Install the tools the check lists | Node, ffmpeg, whisper and its speech model, Xcode command line tools |
+| Sign in once in the capture window | Only for real product screens. The sign-in stays in `~/.youtube-engine` on your computer |
+| Have access to the team's shared folder | Only for the team studio |
+| Upload the videos yourself | Claude never posts to YouTube, Instagram or TikTok |
+
+In an organisation account, an admin may need to allow this plugin marketplace and the Atlabs connector first.
+
+## Real screens and shorts
+
+- **Real screens.** Give Claude the project link (the link icon beside the project's title). It captures the screens the script talks about as sharp pictures, hides the credit balance, account button and support bubble, and shows you every picture first. In the video they move like a tutorial camera: zoom to the control, the cursor glides and clicks, the next screen swaps in, an outline or a note points at what matters. It will not click anything that generates, exports, deletes or changes your project unless you agree to that exact click.
+- **Shorts.** After the long video is approved, `/youtube-engine:shorts` lists the moments that teach one thing on their own, proposes a different hook for each, and cuts them as 1080×1920 clips with four caption styles and four hook styles, a camera that follows what is being talked about, and every word inside the area Reels, Shorts and TikTok all leave clear. It costs no credits. You get the clips, a safe-zone sheet for each, and titles, captions and tags.
 
 ## The team studio
 
@@ -77,13 +107,14 @@ The heavy working files (voice, takes, renders) stay on the maker's computer. Wo
 
 ## What it costs
 
-A 5 to 6 minute tutorial with about 40 seconds of host on camera is roughly 125 Atlabs credits (budgeted at about 160 with a retake allowance): voice about 17, host takes about 100 (2.5 credits per second), music 4, small extras. A 3 minute video with two short host lines is about 45 to 60. Rendering and all checks are free and local. Claude gives you the exact table before spending. Prices are the last measured ones (December 2026).
+A 5 to 6 minute tutorial with about 40 seconds of host on camera is roughly 125 Atlabs credits (budgeted at about 160 with a retake allowance): voice about 17, host takes about 100 (2.5 credits per second), music 4, small extras. A 3 minute video with two short host lines is about 45 to 60. Capturing real screens and cutting shorts are free. Rendering and all checks are free and local. Claude gives you the exact table before spending. Prices are the last measured ones (December 2026).
 
 ## What you get
 
 - The video (1920×1080, 30 fps, −14 LUFS) and an editable HyperFrames project
 - `SCRIPT.md` (the approved screenplay) and `EPISODE.md` (choices, credits, prompts, your notes, results after publishing)
 - `publish/`: chapters, captions (.srt), transcript; thumbnails, titles and the description once you ask for packaging
+- If you asked for shorts: `shorts/out/` with the vertical clips (1080×1920, −14 LUFS), a safe-zone sheet for each and `kit.md` (titles, captions, tags)
 - A card on the team board
 
 ## Rules built in
@@ -92,13 +123,14 @@ A 5 to 6 minute tutorial with about 40 seconds of host on camera is roughly 125 
 - A reference video lends its structure only; its creator is never named.
 - Only real UI, real prompts and confirmed numbers appear on screen.
 - One video per request; Shorts and teasers on request.
+- Screen capture only looks: no click that spends credits or changes a project without your yes, and nothing personal (email, name, balance, other projects) in a captured picture.
 - An episode someone else owns is theirs: Claude reads it, and changes it only when you say the owner agreed.
 
 ## What is inside
 
 - `skills/youtube-tutorial-engine/SKILL.md`: the stages and approval gates.
-- `references/`: thirteen guides: setup, intake, scriptwriting, hook and trailer, host, MiniMax H3 lip sync, voice, build, sound, checks, packaging, costs, team studio.
-- `scripts/`: project scaffold, length estimate, voice cutting and levelling, host take processing, lip-sync check, trailer builder, reference analysis, final loudness, QA, publish kit, the team studio.
+- `references/`: fifteen guides: setup, intake, scriptwriting, hook and trailer, host, MiniMax H3 lip sync, voice, real screens, build, sound, checks, packaging, shorts, costs, team studio.
+- `scripts/`: project scaffold, length estimate, voice cutting and levelling, host take processing, lip-sync check, trailer builder, reference analysis, final loudness, QA, publish kit, the team studio, the screen capture, the shorts clipper.
 - `assets/`: the HyperFrames project template, Riley's host photo, fonts and a few sounds made for it.
 - `evals/`: the test cases the skill is checked against.
 
@@ -114,4 +146,4 @@ When a video teaches a lesson worth keeping, Claude saves it on the team board. 
 
 ## Privacy
 
-The scripts run on your computer and send nothing anywhere. Voice, host takes, music and images are made through the Atlabs connector under your own Atlabs account, so the lines, photos and audio you generate go to Atlabs for that purpose. Rendering uses the HyperFrames CLI locally; a share link is made only when you ask for one. The team studio is a folder you choose: it holds episode cards, scripts and host photos, and is shared only as far as you share that folder.
+The scripts run on your computer and send nothing anywhere. Voice, host takes, music and images are made through the Atlabs connector under your own Atlabs account, so the lines, photos and audio you generate go to Atlabs for that purpose. Screen capture runs a browser on your computer with its own profile in `~/.youtube-engine`; your Atlabs sign-in there is typed by you and never leaves that folder. Rendering uses the HyperFrames CLI locally; a share link is made only when you ask for one. The team studio is a folder you choose: it holds episode cards, scripts and host photos, and is shared only as far as you share that folder.

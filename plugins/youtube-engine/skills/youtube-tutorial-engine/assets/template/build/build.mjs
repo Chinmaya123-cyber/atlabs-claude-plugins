@@ -225,7 +225,8 @@ if (EP.steps?.first) {
 /* ---------------- dynamic captions: short word groups that pop in on the voice, the spoken word lit ---------------- */
 // episode.json "captions": { beats: ["R1", "R2"] | "all", max: 3, size: 62, y: 838, accent: "#F6C945" }  (hook beats by default; "all" for a fully captioned cut)
 let caps = "";
-const CAPC = EP.captions;
+const CLEAN = process.env.YT_CLEAN === "1";   // a copy with no burned-in captions and no step chip, to cut shorts from (references/shorts.md)
+const CAPC = CLEAN ? null : EP.captions;
 if (CAPC) {
   const ids = CAPC.beats === "all" ? hosts.filter((h) => h.id && h.id !== "END").map((h) => h.id) : CAPC.beats || [];
   const size = CAPC.size ?? 62, y = CAPC.y ?? 838, maxN = CAPC.max ?? 3, accent = CAPC.accent ?? "#F6C945";
@@ -277,7 +278,7 @@ const index = `<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="${W}" data-height="${H}">
     <div id="stage" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="0" style="position:absolute;inset:0;z-index:0;background:#F3EBDD url(assets/img/paper.jpg) center/cover"></div>
 ${trailer}${camLayers}    <div id="ovL" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="5" data-track-kind="graphics" style="position:absolute;inset:0;z-index:8;pointer-events:none">
-${chips}${caps}    </div>
+${CLEAN ? "" : chips}${caps}    </div>
 ${body}    </div>
     <script>
       const tl = gsap.timeline({ paused: true });

@@ -2,6 +2,23 @@
 
 Run `bash <skill>/scripts/check_setup.sh` first. It prints what is ready and the exact command for what is missing, and installs nothing (its HyperFrames line runs `npx`, which downloads that package into the npm cache the first time). Installing software, downloading the speech model and signing in are the person's steps: show the command, say what it does and how big it is, and wait for them.
 
+## Tell the person first: access and permissions
+
+Say this list in the first message of a first run on any computer or account, before any work, so nothing stops half-way. Leave out the rows the request does not need.
+
+| They will be asked for | When | What it is |
+|---|---|---|
+| **Atlabs sign-in in Claude** (`/mcp` → atlabs → Authenticate) | Always | Lets Claude read the project and make voice, host takes and music with their credits. Every paid call is quoted first |
+| **Access to the project** | A tutorial about an Atlabs project | The project must open in the signed-in account: its owner shares or clones it. A link alone is not access |
+| **Claude Code permission prompts** | Always | Claude runs `node`, `python3`, `ffmpeg`, `npx hyperframes` and writes files in the projects folder; each Atlabs generation is also a prompt. They approve these themselves, or allow them for the project in their own Claude settings. Never change their permission settings or approve a prompt for them |
+| **Installing tools** | First run | Node, ffmpeg, whisper and its 1.5 GB speech model, Xcode command line tools: the check prints each command; they run them |
+| **A one-time Atlabs sign-in in the capture browser** | Tutorials that show real product screens | A Chrome window opens; they sign in and close it. Kept on their computer only ([ui-capture.md](ui-capture.md)) |
+| **The team's shared folder** | Using the team studio | Read and write access to the folder (shared drive or git repo) |
+| **HeyGen sign-in** | Only for a share link | `npx --yes hyperframes@0.9.93 auth login` |
+| **Their own upload** | Publishing | Claude never posts to YouTube, Instagram or TikTok: they upload the files and switch on the AI-content label |
+
+In an organisation account an admin may have to allow the plugin marketplace and the Atlabs connector first; if `/plugin` or `/mcp` refuses, that is the person to ask.
+
 ## What is needed
 
 | Need | For | Get it |
@@ -15,6 +32,7 @@ Run `bash <skill>/scripts/check_setup.sh` first. It prints what is ready and the
 | **whisper.cpp + the medium English model** | Word timings, transcript checks | `brew install whisper-cpp`; the model is a 1.5 GB download (the check script prints the command). Set `WHISPER_MODEL` if it lives elsewhere |
 | **Python 3 and a small venv** | The scripts; numpy and OpenCV for the lip-sync check | `bash <skill>/scripts/check_setup.sh --venv` creates `~/.yt-engine-venv`. The check prints which Python has numpy and OpenCV: run `facecheck.py` and `qc_take.py` with that one |
 | **Swift (macOS)** | The person matte that lets graphics sit behind the host | `xcode-select --install`. On other systems skip the cutout: graphics then sit beside the host only |
+| **Capture library + Google Chrome** (optional) | Real product screens with zooms ([ui-capture.md](ui-capture.md)) | `npm install --prefix ~/.youtube-engine playwright-core` (about 10 MB). It drives the installed Chrome with its own profile in `~/.youtube-engine/browser-profile`; the person signs in there once with `node <skill>/scripts/ui_capture.mjs login` |
 | **Disk space** | Renders | About 8 GB free for a 5 minute render with one worker; 15 GB with two. Less is fine for scripting, voice and the animatic |
 | **HeyGen sign-in** (optional) | A private share link to the editable project; Pro only for reverse-any-video and style-sampling | `npx --yes hyperframes@0.9.93 auth login`, then `auth status` |
 | **The team studio** | Shared hosts, the episode board, lessons, the team's sound kit | `python3 <skill>/scripts/studio.py use "<the team's shared folder>"`, or `init` to start one. See the team guide. Not required to make a video |
@@ -35,6 +53,8 @@ No API keys go in files. Everything paid runs through the signed-in Atlabs conne
 | `hyperframes publish` refuses to update an existing link | Add `--update <project id>` (the id is in `.hyperframes/project.json`) |
 | Render fails or the disk fills | Use `--workers 1` (frames stream into the encoder). Check free space first. The extract cache under `$TMPDIR/hyperframes-extract-cache-*` is safe to delete after a render |
 | A partial render (`--start/--end`) fails | Render the whole video and cut previews from it with ffmpeg |
+| The capture says "Not signed in" (exit 3) | The person runs `node <skill>/scripts/ui_capture.mjs login`, signs in and closes the window |
+| The capture says the browser is already open (exit 4) | A sign-in window is still open: close it |
 | ffmpeg has no `drawtext` | Do lettering in the composition, not in ffmpeg |
 | Python refuses to import or complains about its environment | Run scripts as `python3 -I scripts/<name>.py` |
 | `pkill -f "hyperframes.*render"` killed your own command | Never put that pattern in the same shell line as other work: it matches its own shell |
