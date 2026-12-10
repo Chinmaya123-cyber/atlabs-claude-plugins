@@ -7,7 +7,7 @@ Prices are Atlabs credits **as measured in December 2026** (checked again on a p
 | Item | Tool and model | Price |
 |---|---|---|
 | Voice | `generate_voice` (ElevenLabs voice) | about 2 credits per 100 words (866 words cost about 17) |
-| Host take | `generate_video`, `minimax_h3_max_reference_to_video`, 1080p | 2.5 credits per second |
+| Host take | `generate_video`, MiniMax H3 Max (`minimax_h3_max_reference_to_video`) at 1080p: the default model and resolution for lip sync | 2.5 credits per second |
 | Music cue | `generate_music`, `lyria_3_5` | about 2 credits |
 | Sound effect | `generate_sound_effect` | 0.1 credit per second with a set length; 0.5 flat without one |
 | New host look | `generate_image` edit (2K, or 1K then `upscale_media`) | not measured yet: allow about 10 credits for the photo. The look is usable only after a pilot take: when that take is not an episode beat anyway, add its seconds × 2.5 and one spare |
@@ -29,12 +29,14 @@ A 15-word, three-sentence hook line: 15 ÷ 3.2 + 0.6 = 5.3 s of speech, a 7 seco
 
 ## The budget table (fill it for every episode)
 
+Name the lip-sync model and resolution in the host-takes row, as below, and say them again in the sentence that asks for the yes. The person is approving those settings as well as the total; a price for any other model or resolution has not been measured, so quote it as unmeasured.
+
 ```markdown
 | Item | Quantity | Credits |
 |---|---|---|
 | Voice, whole script | <n> words | <n × 0.02> |
 | Line re-records | allowance | 1 |
-| Host takes | <R1 10 s, R2 8 s, …> = <total> s | <total × 2.5> |
+| Host takes, MiniMax H3 Max at 1080p | <R1 10 s, R2 8 s, …> = <total> s | <total × 2.5> |
 | Retake allowance | one spare take of the longest | <…> |
 | Music | bed (+ trailer cue) | 2 (4) |
 | Sound effects | <which, seconds> | <…> |

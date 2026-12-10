@@ -116,13 +116,17 @@ Once `episode.json` lists this script's beats, `beats_to_timing.py` adds up the 
 
 Fill the budget table from [references/costs.md](references/costs.md) for this script (voice, host seconds estimated from the lines, music, effects, any new art), read the balance with `get_account`, state the total and what it buys, and get a clear yes. The agreed total is the cap; ask again before going past it.
 
+The quote names the lip-sync settings in words, because they are most of the bill and the person should know what they are approving: **MiniMax H3 Max at 1080p** is the default for every host take. For example: "Host takes: MiniMax H3 Max, 1080p, four takes, 31 seconds, about 78 credits." Their yes covers that model and that resolution. Write both into `EPISODE.md` with the budget.
+
 ## Stage 5 · Voice
 
 One `generate_voice` call for the whole script, sped to 1.15×, levelled, and cut into beats with word timings by `vo_prep.py`. Voice codes, the pause tags, line replacements and the listen-back check: [references/voice.md](references/voice.md). Rebuild: every scene now lands on the real words. Measure the real length against the plan before going on.
 
 ## Stage 6 · Host takes with MiniMax H3
 
-Take the host from the team studio (`studio.py pull-host`): its photo, voice code and prompt slots are the approved ones. Each on-camera beat is one `generate_video` call on `minimax_h3_max_reference_to_video`: the host photo as the first frame, that beat's real voice clip as the audio reference, and a full-reference prompt with timed speech. The template, the duration arithmetic, which audio to pass, the pilot-first rule and the checks are in [references/h3-lipsync.md](references/h3-lipsync.md). Read it before writing a prompt.
+Take the host from the team studio (`studio.py pull-host`): its photo, voice code and prompt slots are the approved ones. Each on-camera beat is one `generate_video` call on the default lip-sync model, MiniMax H3 Max (`minimax_h3_max_reference_to_video`), at the default resolution, 1080p: the host photo as the first frame, that beat's real voice clip as the audio reference, and a full-reference prompt with timed speech. The template, the duration arithmetic, which audio to pass, the pilot-first rule and the checks are in [references/h3-lipsync.md](references/h3-lipsync.md). Read it before writing a prompt.
+
+No take is generated until the person has said yes to a message that named the model, the resolution, the seconds and the credits. The budget gate normally gave that yes; if its quote did not name the model and resolution, or the take is outside an episode's budget, ask now. Another model or another resolution is the person's choice, never a quiet switch: say what would change and wait.
 
 Two things decide whether the lips match in the final video:
 

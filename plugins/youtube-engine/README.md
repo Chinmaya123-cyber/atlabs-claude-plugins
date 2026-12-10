@@ -2,7 +2,7 @@
 
 Make a complete YouTube tutorial from one idea, with Claude as the producer: an AI host on camera with exact lip sync, voice-over, real product UI and film b-roll as motion graphics, an opening hook, music and sound, then the thumbnail, titles, description and chapters. A shared team studio keeps everyone's hosts, episodes, credits and lessons in one place.
 
-You approve at four points. Nothing is generated before you approve the script, and nothing is paid for before you approve the credit estimate.
+You approve at four points. Nothing is generated before you approve the script, and nothing is paid for before you approve the credit estimate. Host lip sync uses MiniMax H3 Max at 1080p by default; the estimate names that model and resolution, and Claude asks for your yes to them before the first take.
 
 ```
 your idea → options (angle, format, hook, host look) → screenplay → credit estimate

@@ -20,12 +20,18 @@ Atlabs connector, `generate_video`:
 
 | Setting | Value |
 |---|---|
-| model | `minimax_h3_max_reference_to_video` |
+| model | `minimax_h3_max_reference_to_video` (MiniMax H3 Max, the default) |
 | aspect_ratio | 16:9 |
-| resolution | 1080p |
+| resolution | 1080p (the default) |
 | reference_image_ids | the host photo (uploaded once with `start_upload`; ids belong to one account, so upload again in yours) |
 | reference_audio_ids | this beat's voice clip (section 2) |
 | duration | whole seconds, 4 to 15 (section 3; the model accepts shorter, but a take under 4 seconds leaves no room for the closing hold) |
+
+**The defaults, and the yes.** MiniMax H3 Max at 1080p is the default for every lip-synced take. It is the model this guide's prompt template, sync results and prices were measured on, and 1080p is what a 1920×1080 build needs: a lower resolution is scaled up in the frame and the host looks soft beside sharp graphics. Before the first paid take, the person approves these settings in so many words. Send one message that names the model, the resolution, how many takes, their seconds and the credits, and wait for a yes:
+
+> Host takes: MiniMax H3 Max, 1080p, four takes, 31 seconds, about 78 credits (2.5 a second, last measured 2026-12-10). Go ahead?
+
+The budget gate's yes counts when its quote named the model and the resolution. It does not count if it only gave a total, and it does not cover a take outside that budget (a retake past the allowance, a pilot for a new look, a single take from `/youtube-engine:host`): ask again for those. If the person wants another model or resolution, or the default is unavailable in their account, do not switch quietly: say what changes (the prompt template and the sync figures here are for H3 Max, and other settings have no measured price), quote it as unmeasured, and wait for their yes.
 
 Load the tool's schema before the first call and use its parameter names as they are today; names drift between versions. Things that surprise people: the photo goes in as a reference image (this model has no start-frame parameter; the prompt's `<Picture 1>` line is what makes it the first frame), 1080p must be set because the default is lower, and the reference audio must be between 2 and 15 seconds long. About 2.5 credits per second at 1080p. Poll with `get_result`, download the take, save it as `host/h3_<beat id>.mp4`.
 

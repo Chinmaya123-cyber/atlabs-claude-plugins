@@ -7,4 +7,4 @@ Use the `youtube-tutorial-engine` skill, Stage 6. Read `references/h3-lipsync.md
 
 $ARGUMENTS
 
-For a take: fill the full H3 prompt for the line, set the duration from the voice clip (or a labelled estimate if there is no clip yet), state the credits, and generate only on a yes. For a new look or host: ask which episode it is for, recommend, quote, make one image, get the owner's yes, save it to the team studio as a draft (`studio.py add-look`), run a pilot take, and approve it (`studio.py approve-look`) only when the pilot passed.
+For a take: fill the full H3 prompt for the line, set the duration from the voice clip (or a labelled estimate if there is no clip yet), then state the model and resolution (MiniMax H3 Max at 1080p unless the person asked for something else), the seconds and the credits, and generate only on a yes to that message. For a new look or host: ask which episode it is for, recommend, quote, make one image, get the owner's yes, save it to the team studio as a draft (`studio.py add-look`), run a pilot take, and approve it (`studio.py approve-look`) only when the pilot passed.
