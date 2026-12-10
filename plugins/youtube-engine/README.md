@@ -54,9 +54,10 @@ For a new tutorial Claude asks for anything missing in one message:
 
 2. **Connect Atlabs:** run `/mcp`, pick `atlabs`, Authenticate with the account whose credits you will use ([atlabs.ai](https://atlabs.ai) for an account). A story you want to teach must be in that account (shared or cloned into it).
 3. **Add the HyperFrames skills:** `/plugin marketplace add heygen-com/hyperframes`, then `/plugin install hyperframes@hyperframes`, then a new session.
-4. **Run `/youtube-engine:setup`.** Claude checks the tools (Node 20+, ffmpeg, whisper.cpp with its speech model, Python, and on macOS the Xcode command line tools), gives you the exact install command for anything missing, and connects the team studio.
+4. **Switch on auto-update** (once), so new versions arrive by themselves: type `/plugin`, open **Marketplaces**, pick `atlabs-internal`, enable auto-update.
+5. **Run `/youtube-engine:setup`.** Claude checks the tools (Node 20+, ffmpeg, whisper.cpp with its speech model, Python, and on macOS the Xcode command line tools), gives you the exact install command for anything missing, and connects the team studio.
 
-5. **Only for tutorials that show the product's real screens:** one small install, then one sign-in in a capture window that opens on your computer. You sign in yourself; Claude never sees the password.
+6. **Only for tutorials that show the product's real screens:** one small install, then one sign-in in a capture window that opens on your computer. You sign in yourself; Claude never sees the password.
 
    ```bash
    npm install --prefix ~/.youtube-engine playwright-core
@@ -138,9 +139,24 @@ Bundled third-party files: the fonts (Caveat, Caveat Brush, EB Garamond, Hanken 
 
 ## Updating and improving
 
+With auto-update switched on (setup step 4), nothing needs doing: a few minutes into a session Claude Code fetches the new version in the background and says "Run /reload-plugins to apply"; a new session applies it too. Claude Code turns auto-update off by default for team marketplaces, which is why the switch is a setup step. An admin can set it for a whole organisation in managed settings:
+
+```json
+{ "extraKnownMarketplaces": { "atlabs-internal": { "source": { "source": "github", "repo": "Chinmaya123-cyber/atlabs-claude-plugins" }, "autoUpdate": true } },
+  "enabledPlugins": { "youtube-engine@atlabs-internal": true } }
+```
+
+To update by hand:
+
 ```bash
 claude plugin marketplace update atlabs-internal
 ```
+
+```bash
+claude plugin update youtube-engine@atlabs-internal
+```
+
+Maintainers: a change reaches people only when `version` in `.claude-plugin/plugin.json` goes up.
 
 When a video teaches a lesson worth keeping, Claude saves it on the team board. A lesson that should reach everyone goes into the matching guide in `references/` with a version bump in `.claude-plugin/plugin.json`, so every user's next video starts with it.
 

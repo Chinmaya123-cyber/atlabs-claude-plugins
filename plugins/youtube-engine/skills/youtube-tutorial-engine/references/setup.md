@@ -15,6 +15,7 @@ Say this list in the first message of a first run on any computer or account, be
 | **A one-time Atlabs sign-in in the capture browser** | Tutorials that show real product screens | A Chrome window opens; they sign in and close it. Kept on their computer only ([ui-capture.md](ui-capture.md)) |
 | **The team's shared folder** | Using the team studio | Read and write access to the folder (shared drive or git repo) |
 | **HeyGen sign-in** | Only for a share link | `npx --yes hyperframes@0.9.93 auth login` |
+| **Switching on plugin auto-update** | First run | One switch in `/plugin` → Marketplaces → `atlabs-internal`, so later versions arrive by themselves. It is their setting: tell them where it is, do not change it for them |
 | **Their own upload** | Publishing | Claude never posts to YouTube, Instagram or TikTok: they upload the files and switch on the AI-content label |
 
 In an organisation account an admin may have to allow the plugin marketplace and the Atlabs connector first; if `/plugin` or `/mcp` refuses, that is the person to ask.
@@ -36,6 +37,7 @@ In an organisation account an admin may have to allow the plugin marketplace and
 | **Disk space** | Renders | About 8 GB free for a 5 minute render with one worker; 15 GB with two. Less is fine for scripting, voice and the animatic |
 | **HeyGen sign-in** (optional) | A private share link to the editable project; Pro only for reverse-any-video and style-sampling | `npx --yes hyperframes@0.9.93 auth login`, then `auth status` |
 | **The team studio** | Shared hosts, the episode board, lessons, the team's sound kit | `python3 <skill>/scripts/studio.py use "<the team's shared folder>"`, or `init` to start one. See the team guide. Not required to make a video |
+| **Plugin auto-update** (once) | New versions of this plugin arriving without anyone sending a message | Off by default for a team marketplace. The person switches it on once: `/plugin` → Marketplaces → `atlabs-internal` → enable auto-update. After that Claude Code fetches new versions in the background a few minutes into a session and says "Run /reload-plugins to apply"; a new session also applies them. An admin can set it for everyone in managed settings (`extraKnownMarketplaces` with `"autoUpdate": true`) |
 | **YouTube access** (optional) | Uploading; the person does this themselves | Their channel login |
 
 No API keys go in files. Everything paid runs through the signed-in Atlabs connector.

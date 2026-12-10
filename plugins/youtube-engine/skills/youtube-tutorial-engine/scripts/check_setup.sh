@@ -25,6 +25,13 @@ if [ -d "/Applications/Google Chrome.app" ] || have google-chrome; then say ok "
 if [ -d "$HOME/.youtube-engine/browser-profile/Default" ]; then say ok "capture sign-in" "a profile exists (the sign-in is checked when a page opens)"; else printf "  -        %-22s %s\n" "capture sign-in" "the person runs: node $(cd "$(dirname "$0")" && pwd)/ui_capture.mjs login   and signs in to Atlabs in the window"; fi
 echo "Disk"
 free=$(df -g "$HOME" | awk 'NR==2{print $4}'); if [ "${free:-0}" -ge 8 ]; then say ok "free space" "${free} GB"; else say no "free space" "${free} GB free: a 5-minute render needs about 8 GB with --workers 1, about 15 GB with 2 workers. Scripting, voice and the animatic work with less"; fi
+echo "Updates"
+au=$(python3 -I -c "import json,sys;m=json.load(open(sys.argv[1])).get('atlabs-internal');print('none' if m is None else ('on' if m.get('autoUpdate') else 'off'))" "$HOME/.claude/plugins/known_marketplaces.json" 2>/dev/null)
+case "$au" in
+  on)  say ok "plugin auto-update" "new versions arrive by themselves; /reload-plugins or a new session applies them";;
+  off) printf "  -        %-22s %s\n" "plugin auto-update" "OFF. The person turns it on once: /plugin, Marketplaces, atlabs-internal, enable auto-update. Until then: claude plugin marketplace update atlabs-internal && claude plugin update youtube-engine@atlabs-internal";;
+  *)   printf "  -        %-22s %s\n" "plugin auto-update" "the atlabs-internal marketplace is not added on this computer (the skill was installed another way), so updates are manual";;
+esac
 echo "Accounts (checked by Claude, not by this script)"
 echo "  -        Atlabs connector       call get_account: it must answer and show the credit balance"
 echo "  -        Project access         the Atlabs project being taught opens in that account (its owner shares or clones it)"
